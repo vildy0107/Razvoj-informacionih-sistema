@@ -1,0 +1,52 @@
+﻿@model IEnumerable<BugetBuddyApp.Models.savjet>
+
+<body style="
+    background: url('https://t3.ftcdn.net/jpg/10/54/81/12/360_F_1054811268_nvvGSQHPVUEFrEj38J0uK6Ubpj9mkY1O.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <div style="background-color: rgba(255,255,255,0.92); min-height: 100vh; padding: 30px;">
+        <div class="container">
+            <h1 class="text-center mb-4" style="color:#4e73df; font-weight:700; text-shadow:1px 1px 2px rgba(0,0,0,0.1);">
+                Finansijski savjeti
+            </h1>
+
+            <table class="table custom-table">
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Savjet</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <style>
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.75rem;
+        }
+
+            .custom-table td {
+                background: rgba(245,245,245,0.85);
+                padding: 1rem;
+                border-radius: 0.75rem;
+                color: #333;
+                font-size: 1rem;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+                transition: box-shadow 0.3s, transform 0.3s;
+            }
+
+                .custom-table td:hover {
+                    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+                    transform: translateY(-2px);
+                }
+    </style>
+</body>

@@ -1,0 +1,224 @@
+﻿@model BugetBuddyApp.Models.BudzetViewModel
+
+<body style="
+    background: url('https://www.thebalancemoney.com/thmb/8rLcpzHLN_ZSEXH8QAlit3csxLg=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/cropped-image-of-hand-putting-coins-in-jars-with-plants-755740897-5ab88ee1875db9003759d390.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <!-- Overlay da tekst bude čitljiv -->
+    <div style="background-color: rgba(255,255,255,0.85); min-height: 100vh; padding-top: 30px; padding-bottom: 30px;">
+        <div class="container py-5">
+
+            <h1 class="text-center mb-5" style="color: #00796b; font-weight: 700;">Budget Buddy - Pregled Budžeta</h1>
+
+            @if (Model.TrenutniCilj != null)
+            {
+                <div class="card shadow-lg mb-5" style="
+                            background: linear-gradient(135deg, rgba(38,166,154,0.85), rgba(128,203,196,0.85));
+                            color:white;
+                            border-radius:20px;">
+                    <div class="card-body">
+                        <h3 class="card-title">@Model.TrenutniCilj.Naziv</h3>
+                        <p><strong>Ciljani iznos:</strong> @Model.TrenutniCilj.Iznos.ToString("0.00") KM</p>
+                        <p><strong>Trenutni napredak:</strong> @Model.TrenutniCilj.TrenutniNapredak.ToString("0.00") KM (@Model.ProcenatNapretka.ToString("0.##")%)</p>
+
+                        <div class="progress mb-3" style="height: 25px; border-radius: 15px; background-color: rgba(255,255,255,0.3);">
+                            <div class="progress-bar" role="progressbar" style="width: @Model.ProcenatNapretka%; background-color: #004d40;" aria-valuenow="@Model.ProcenatNapretka" aria-valuemin="0" aria-valuemax="100">
+                                @Model.ProcenatNapretka.ToString("0.##")%
+                            </div>
+                        </div>
+
+                        <p><strong>Planirani troškovi:</strong> @Model.UkupniPlaniraniTrosak.ToString("0.00") KM</p>
+                        <p><strong>Iznos potreban za ostvarenje cilja:</strong> @Model.PreostaliCilj.ToString("0.00") KM</p>
+
+                        <a asp-controller="Cilj" asp-action="Edit" asp-route-id="@Model.TrenutniCilj.CiljId" class="custom-btn me-2">Edituj Cilj</a>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="text-center mb-5">
+                    <a asp-controller="Cilj" asp-action="Create" class="custom-btn create-btn">Dodaj Cilj</a>
+                </div>
+            }
+
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <div class="card shadow-sm mb-3 text-center" style="background: #e0f2f1; border-radius:15px;">
+                        <div class="card-body">
+                            <h5 class="card-title" style="color:#00695c;">Ukupni Prihod</h5>
+                            <p class="fs-4">@Model.UkupniPrihod.ToString("0.00") KM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm mb-3 text-center" style="background: #ffebee; border-radius:15px;">
+                        <div class="card-body">
+                            <h5 class="card-title" style="color:#c62828;">Ukupni Trošak</h5>
+                            <p class="fs-4">@Model.UkupniTrosak.ToString("0.00") KM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm mb-3 text-center" style="background: #e8f5e9; border-radius:15px;">
+                        <div class="card-body">
+                            <h5 class="card-title" style="color:#2e7d32;">Saldo</h5>
+                            <p class="fs-4">@Model.Saldo.ToString("0.00") KM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-3" style="color:#004d40;">Troškovi po kategorijama</h2>
+            <table class="table table-hover table-bordered shadow-sm mb-5" style="background:white; border-radius:10px;">
+                <thead style="background-color:#26a69a; color:white;">
+                    <tr>
+                        <th>Kategorija</th>
+                        <th>Iznos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.TroskoviPoKategoriji)
+                    {
+                        <tr>
+                            <td>@item.Key</td>
+                            <td>@item.Value.ToString("0.00") KM</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <h2 class="mb-3" style="color:#004d40;">Planirani troškovi po kategorijama</h2>
+            @if (Model.PlaniraniTroskoviPoKategoriji.Any())
+            {
+                <table class="table table-hover table-bordered shadow-sm mb-5" style="background:white; border-radius:10px;">
+                    <thead style="background-color:#80cbc4; color:white;">
+                        <tr>
+                            <th>Kategorija</th>
+                            <th>Iznos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.PlaniraniTroskoviPoKategoriji)
+                        {
+                            <tr>
+                                <td>@item.Key</td>
+                                <td>@item.Value.ToString("0.00") KM</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted">Nema planiranih troškova.</p>
+            }
+
+            <div class="text-center mb-5">
+                <a asp-controller="PlaniraniTrosak" asp-action="Create" class="custom-btn create-btn">Dodaj Planirani Trošak</a>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Dugmad */
+        .custom-btn {
+            background: linear-gradient(135deg, #26a69a, #004d40);
+            color: white !important;
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .custom-btn:hover {
+                background: linear-gradient(135deg, #004d40, #26a69a);
+                color: white !important;
+                @{
+                    ViewData["Title"] = "BugetBuddy";
+                }
+ <body style=" background: url('https://www.financeveda.com/wp-content/uploads/2022/06/money-saving-tips-1622109964.jpg') no-repeat center center fixed;
+                background-size: cover;
+                min-height: 100vh;
+                font-family: 'Segoe UI', sans-serif;
+                position: relative;
+                ">
+                <!-- Overlay sa većom transparentnošću -->
+                <div style="background: rgba(255,255,255,0.75); min-height: 100vh; padding-top: 60px; padding-bottom: 60px;"> <div class="app-container" style="max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); text-align:center; background: rgba(255,255,255,0.85);"> <h1 style="font-size: 32px; color: #2c3e50; margin-bottom: 10px; font-weight: 700;">Budget Buddy</h1> <p style="color: #7f8c8d; margin-bottom: 30px; font-size: 16px;">Izaberite opciju za upravljanje svojim budžetom</p>
+                <!-- Dugmad u dvije kolone -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;"> <a href="/budzet" class="menu-btn">Budžet</a> <a href="/prihod" class="menu-btn alt1">Unos Prihoda</a> <a href="/izvjestaj" class="menu-btn alt2">Izvještaj</a> <a href="/kalkulatorStednje" class="menu-btn alt3">Kalkulator Štednje</a> <a href="/kategorija" class="menu-btn alt4">Kategorije Troškova</a> <a href="/savjet" class="menu-btn alt5">Savjeti</a> <a href="/trosak" class="menu-btn alt6">Dodaj Trošak</a> <a href="/Lista" class="menu-btn alt7">Lista</a> <a href="/Trend" class="menu-btn alt8">Trend Potrošnje</a> <a href="/Home/Forum" class="menu-btn alt9">Forum</a> </div> </div> </div> <style> .menu-btn
+
+        {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+
+        .menu-btn.alt1 {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .menu-btn.alt2 {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+        }
+
+        .menu-btn.alt3 {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .menu-btn.alt4 {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .menu-btn.alt5 {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+        }
+
+        .menu-btn.alt6 {
+            background: linear-gradient(135deg, #1abc9c, #16a085);
+        }
+
+        .menu-btn.alt7 {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+        .menu-btn.alt8 {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .menu-btn.alt9 {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+    </style>
+</body>
+
+                transform: scale(1.05);
+            }
+
+        .create-btn {
+            background: linear-gradient(135deg, #ffb74d, #f57c00);
+        }
+
+            .create-btn:hover {
+                background: linear-gradient(135deg, #f57c00, #ffb74d);
+            }
+    </style>
+</body>

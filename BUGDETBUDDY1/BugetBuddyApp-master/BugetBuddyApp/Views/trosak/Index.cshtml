@@ -1,0 +1,111 @@
+﻿@model IEnumerable<BugetBuddyApp.Models.Trosak>
+
+<body style="
+    background: url('https://w0.peakpx.com/wallpaper/956/627/HD-wallpaper-money-box-saving-money-concepts-vacation-piggy-bank-travel-savings.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <div style="background-color: rgba(255,255,255,0.95); min-height: 100vh; padding: 50px 20px;">
+        <div class="container">
+
+            <h1 class="text-center mb-4" style="color: #2e7d32; font-weight: 800; font-size: 36px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                Troškovi
+            </h1>
+
+            <div class="text-center mb-4">
+                <a asp-action="Create" class="custom-btn create-btn">Dodaj novi trošak</a>
+            </div>
+
+            <table class="table shadow-sm" style="background:white; border-radius:15px; overflow:hidden;">
+                <thead style="background-color:#a5d6a7; color:#2e7d32; font-weight:600;">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.Iznos)</th>
+                        <th>@Html.DisplayNameFor(model => model.Opis)</th>
+                        <th>@Html.DisplayNameFor(model => model.DatumTroska)</th>
+                        <th>Kategorija</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr style="color:#555;">
+                            <td>@Html.DisplayFor(modelItem => item.Iznos)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Opis)</td>
+                            <td>@item.DatumTroska.ToString("dd.MM.yyyy")</td>
+                            <td>@(item.Kategorija != null ? item.Kategorija.Naziv : "")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.TrosakId" class="custom-btn small-btn">Uredi</a>
+                                <a asp-action="Delete" asp-route-id="@item.TrosakId" class="custom-btn delete-btn">Obriši</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <style>
+        .custom-btn {
+            background: linear-gradient(135deg, #26a69a, #004d40);
+            color: white !important;
+            padding: 8px 15px;
+            font-weight: 600;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: 0.3s;
+            margin: 0 2px;
+        }
+
+            .custom-btn:hover {
+                background: linear-gradient(135deg, #004d40, #26a69a);
+                transform: scale(1.05);
+            }
+
+        .create-btn {
+            background: linear-gradient(135deg, #ffb74d, #f57c00);
+            padding: 12px 25px;
+            font-size: 16px;
+        }
+
+            .create-btn:hover {
+                background: linear-gradient(135deg, #f57c00, #ffb74d);
+            }
+
+        .small-btn {
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #e57373, #d32f2f);
+        }
+
+            .delete-btn:hover {
+                background: linear-gradient(135deg, #d32f2f, #e57373);
+            }
+
+        table {
+            border-collapse: separate !important;
+            border-spacing: 0;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: rgba(165,214,167,0.2);
+        }
+
+        tbody tr:hover {
+            background-color: rgba(165,214,167,0.35);
+            transition: 0.3s;
+        }
+
+        thead th, tbody td {
+            text-align: center;
+            padding: 12px;
+        }
+    </style>
+</body>

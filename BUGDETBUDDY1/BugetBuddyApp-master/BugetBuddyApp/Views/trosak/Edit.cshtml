@@ -1,0 +1,37 @@
+﻿@model BugetBuddyApp.Models.Trosak
+
+@{
+    ViewData["Title"] = "Uredi trošak";
+}
+
+<h1>Uredi trošak</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="TrosakId" />
+    <div class="form-group">
+        <label asp-for="Iznos"></label>
+        <input asp-for="Iznos" class="form-control" />
+        <span asp-validation-for="Iznos" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Opis"></label>
+        <input asp-for="Opis" class="form-control" />
+        <span asp-validation-for="Opis" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="DatumTroska"></label>
+        <input asp-for="DatumTroska" class="form-control" type="date" />
+        <span asp-validation-for="DatumTroska" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="kategorijaId"></label>
+        <select asp-for="kategorijaId" class="form-control" asp-items="ViewBag.kategorijaId"></select>
+        <span asp-validation-for="kategorijaId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

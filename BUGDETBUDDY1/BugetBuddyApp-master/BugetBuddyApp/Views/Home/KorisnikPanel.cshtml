@@ -1,0 +1,54 @@
+@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    ViewData["Title"] = "Korisnički panel";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, string>;
+    var allRoles = ViewBag.AllRoles as List<string>;
+    var currentUserId = ViewBag.CurrentUserId as string;
+}
+<h2 class="mb-4">Korisnički panel</h2>
+<table class="table table-bordered table-hover bg-white">
+    <thead class="thead-dark">
+        <tr>
+            <th>Email</th>
+            <th>Korisničko ime</th>
+            <th>Rola</th>
+            <th>Promeni rolu</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Email</td>
+            <td>@user.UserName</td>
+            <td>@userRoles[user.Id]</td>
+            <td>
+                @if (user.Id != currentUserId)
+                {
+                    <form asp-action="PromeniRolu" method="post" class="form-inline">
+                        <input type="hidden" name="userId" value="@user.Id" />
+                        <select name="novaRola" class="form-control mr-2">
+                            @foreach (var role in allRoles)
+                            {
+                                if (userRoles[user.Id] == role)
+                                {
+                                    <option value="@role" selected>@role</option>
+                                }
+                                else
+                                {
+                                    <option value="@role">@role</option>
+                                }
+                            }
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">Sačuvaj</button>
+                    </form>
+                }
+                else
+                {
+                    <span class="text-muted">(Ne možete menjati svoju rolu)</span>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

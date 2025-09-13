@@ -1,0 +1,122 @@
+﻿@model IEnumerable<BugetBuddyApp.Models.Lista>
+
+<body style="
+    background: url('https://t4.ftcdn.net/jpg/07/95/18/39/360_F_795183927_9MJY9jzL9peKqZudUGiw69uKyAntX73z.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <div style="background-color: rgba(255,255,255,0.92); min-height: 100vh; padding: 30px;">
+        <div class="container">
+            <h1 class="text-center mb-4" style="color:#4e73df; font-weight:700; text-shadow:1px 1px 2px rgba(0,0,0,0.1);">Liste</h1>
+
+            <div class="card custom-card mb-4">
+                <h3 class="mb-3">Dodaj novu listu</h3>
+                <form asp-action="Create" method="post" class="mb-3">
+                    <div class="input-group">
+                        <input type="text" name="Naziv" class="form-control" placeholder="Naziv liste..." required />
+                        <button type="submit" class="btn custom-btn-success">Dodaj listu</button>
+                    </div>
+                </form>
+            </div>
+
+            @foreach (var lista in Model)
+            {
+                <div class="card custom-card mb-4">
+                    <h3 class="mb-3">@lista.Naziv</h3>
+
+                    <form asp-action="DodajStavku" method="post" class="mb-3">
+                        <input type="hidden" name="ListaId" value="@lista.ListaId" />
+                        <div class="input-group">
+                            <input type="text" name="Naziv" class="form-control" placeholder="Dodaj novu stavku..." required />
+                            <button type="submit" class="btn custom-btn-primary">Dodaj</button>
+                        </div>
+                    </form>
+
+                    @if (lista.Stavke.Any())
+                    {
+                        <ul class="list-group list-group-flush">
+                            @foreach (var stavka in lista.Stavke)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @stavka.Naziv
+                                    <form asp-action="OznaciZavrseno" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@stavka.StavkaId" />
+                                        <button type="submit" class="btn btn-sm custom-btn-outline-success">✔</button>
+                                    </form>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p><em>Nema stavki u ovoj listi.</em></p>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <style>
+        .custom-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: box-shadow 0.3s;
+        }
+
+            .custom-card:hover {
+                box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+            }
+
+        .custom-btn-success {
+            background: linear-gradient(135deg, #81c784, #66bb6a);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+            .custom-btn-success:hover {
+                background: linear-gradient(135deg, #66bb6a, #81c784);
+                transform: scale(1.05);
+            }
+
+        .custom-btn-primary {
+            background: linear-gradient(135deg, #64b5f6, #42a5f5);
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+            .custom-btn-primary:hover {
+                background: linear-gradient(135deg, #42a5f5, #64b5f6);
+                transform: scale(1.05);
+            }
+
+        .custom-btn-outline-success {
+            background: rgba(102,187,106,0.15);
+            border: 1px solid #66bb6a;
+            color: #66bb6a;
+            border-radius: 50px;
+            padding: 0.25rem 0.75rem;
+            transition: 0.3s;
+        }
+
+            .custom-btn-outline-success:hover {
+                background: #66bb6a;
+                color: white;
+            }
+
+        .list-group-item {
+            background: rgba(245,245,245,0.8);
+            border: none;
+            border-radius: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+    </style>
+</body>

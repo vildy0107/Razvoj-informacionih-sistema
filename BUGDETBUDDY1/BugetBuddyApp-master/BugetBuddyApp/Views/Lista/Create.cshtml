@@ -1,0 +1,11 @@
+﻿@model BugetBuddyApp.Models.Lista
+
+<h1>Kreiraj novu listu</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Naziv liste</label>
+        <input asp-for="Naziv" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success mt-2">Spremi</button>
+</form>

@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "BugetBuddy";
+}
+
+<body style="
+    background: url('https://www.financeveda.com/wp-content/uploads/2022/06/money-saving-tips-1622109964.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <!-- Overlay sa većom transparentnošću -->
+    <div style="background: rgba(255,255,255,0.75); min-height: 100vh; padding-top: 60px; padding-bottom: 60px;">
+        <div class="app-container" style="max-width: 800px; margin: 0 auto; padding: 40px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); text-align:center; background: rgba(255,255,255,0.85);">
+
+            <h1 style="font-size: 32px; color: #2c3e50; margin-bottom: 10px; font-weight: 700;">Budget Buddy</h1>
+            <p style="color: #7f8c8d; margin-bottom: 30px; font-size: 16px;">Izaberite opciju za upravljanje svojim budžetom</p>
+
+            <!-- Dugmad u dvije kolone -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+
+                <a href="/budzet" class="menu-btn">Budžet</a>
+                <a href="/prihod" class="menu-btn alt1">Unos Prihoda</a>
+                <a href="/izvjestaj" class="menu-btn alt2">Izvještaj</a>
+                <a href="/kalkulatorStednje" class="menu-btn alt3">Kalkulator Štednje</a>
+                <a href="/kategorija" class="menu-btn alt4">Kategorije Troškova</a>
+                <a href="/savjet" class="menu-btn alt5">Savjeti</a>
+                <a href="/trosak" class="menu-btn alt6">Dodaj Trošak</a>
+                <a href="/Lista" class="menu-btn alt7">Lista</a>
+                <a href="/Trend" class="menu-btn alt8">Trend Potrošnje</a>
+                <a href="/Home/Forum" class="menu-btn alt9">Forum</a>
+
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+            .menu-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            }
+
+            .menu-btn.alt1 {
+                background: linear-gradient(135deg, #2ecc71, #27ae60);
+            }
+
+            .menu-btn.alt2 {
+                background: linear-gradient(135deg, #e67e22, #d35400);
+            }
+
+            .menu-btn.alt3 {
+                background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            }
+
+            .menu-btn.alt4 {
+                background: linear-gradient(135deg, #e74c3c, #c0392b);
+            }
+
+            .menu-btn.alt5 {
+                background: linear-gradient(135deg, #34495e, #2c3e50);
+            }
+
+            .menu-btn.alt6 {
+                background: linear-gradient(135deg, #1abc9c, #16a085);
+            }
+
+            .menu-btn.alt7 {
+                background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            }
+
+            .menu-btn.alt8 {
+                background: linear-gradient(135deg, #f39c12, #e67e22);
+            }
+
+            .menu-btn.alt9 {
+                background: linear-gradient(135deg, #3498db, #2980b9);
+            }
+    </style>
+</body>

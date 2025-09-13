@@ -1,0 +1,90 @@
+﻿@model IEnumerable<BugetBuddyApp.Models.kategorija>
+
+@{
+    ViewData["Title"] = "Kategorije Troškova";
+}
+
+<body style="
+    background: url('https://img.freepik.com/free-photo/coins-glass-jar-money-saving-financial-concept_1150-45708.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <div style="background-color: rgba(255,255,255,0.85); min-height: 100vh; padding: 50px 20px;">
+        <div class="container">
+
+            <h1 class="text-center mb-4" style="color: #2e7d32; font-weight: 700;">Kategorije Troškova</h1>
+
+            <div class="text-center mb-4">
+                <a asp-action="Create" class="custom-btn create-btn">Dodaj novu kategoriju</a>
+            </div>
+
+            <table class="table shadow-sm" style="background:white; border-radius:15px;">
+                <thead style="background-color:#a5d6a7; color:#2e7d32;">
+                    <tr>
+                        <th>Naziv Kategorije</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="color:#555;">@Html.DisplayFor(modelItem => item.Naziv)</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.kategorijaId" class="custom-btn edit-btn me-2">Uredi</a>
+                                <a asp-action="Delete" asp-route-id="@item.kategorijaId" class="custom-btn delete-btn">Obriši</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <style>
+       
+        .custom-btn {
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            color: white !important;
+            display: inline-block;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, #66bb6a, #388e3c);
+        }
+
+            .create-btn:hover {
+                background: linear-gradient(135deg, #388e3c, #66bb6a);
+                transform: scale(1.05);
+            }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #42a5f5, #1565c0);
+        }
+
+            .edit-btn:hover {
+                background: linear-gradient(135deg, #1565c0, #42a5f5);
+                transform: scale(1.05);
+            }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #ef5350, #c62828);
+        }
+
+            .delete-btn:hover {
+                background: linear-gradient(135deg, #c62828, #ef5350);
+                transform: scale(1.05);
+            }
+
+        table th, table td {
+            vertical-align: middle !important;
+        }
+    </style>
+</body>

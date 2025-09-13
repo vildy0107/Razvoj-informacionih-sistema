@@ -1,0 +1,73 @@
+﻿@model BugetBuddyApp.Models.IzvjestajViewModel
+
+<body style="
+    background: url('https://images.pexels.com/photos/259165/pexels-photo-259165.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <!-- Overlay da sadržaj bude čitljiv -->
+    <div style="background-color: rgba(255,255,255,0.95); min-height: 100vh; padding: 50px 20px;">
+        <div class="container">
+
+            <h1 class="text-center mb-5" style="color: #2e7d32; font-weight: 800; font-size: 36px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                Mjesečni Izvještaj
+            </h1>
+
+            <table class="table shadow-sm" style="background:white; border-radius:15px;">
+                <thead style="background-color:#a5d6a7; color:#2e7d32; font-weight:600;">
+                    <tr>
+                        <th>Godina</th>
+                        <th>Mjesec</th>
+                        <th>Ukupni Prihod</th>
+                        <th>Ukupni Trošak</th>
+                        <th>Saldo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MjesecniIzvjestaji)
+                    {
+                        <tr style="color:#555;">
+                            <td>@item.Godina</td>
+                            <td>@item.Mjesec</td>
+                            <td>@item.UkupniPrihod.ToString("0.00") KM</td>
+                            <td>@item.UkupniTrosak.ToString("0.00") KM</td>
+                            <td>@item.Saldo.ToString("0.00") KM</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <style>
+        /* Stil za tabelu */
+        table {
+            border-collapse: separate !important;
+            border-spacing: 0;
+            overflow: hidden;
+        }
+
+        thead th {
+            text-align: center;
+            padding: 12px;
+        }
+
+        tbody td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: rgba(165,214,167,0.2);
+        }
+
+        tbody tr:hover {
+            background-color: rgba(165,214,167,0.35);
+            transition: 0.3s;
+        }
+    </style>
+</body>

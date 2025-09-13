@@ -1,0 +1,85 @@
+﻿@model BugetBuddyApp.Models.Trosak
+
+<body style="
+    background: url('https://w0.peakpx.com/wallpaper/956/627/HD-wallpaper-money-box-saving-money-concepts-vacation-piggy-bank-travel-savings.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    position: relative;
+">
+
+    <div style="background-color: rgba(255,255,255,0.95); min-height: 100vh; padding: 50px 20px;">
+        <div class="container">
+
+            <h1 class="text-center mb-4" style="color: #b71c1c; font-weight: 800; font-size: 36px; text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">
+                Brisanje troška
+            </h1>
+
+            <h3 class="text-center mb-4">Da li ste sigurni da želite obrisati ovaj trošak?</h3>
+
+            <div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; border-radius: 15px;">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        @Html.DisplayNameFor(model => model.Iznos)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Iznos)
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        @Html.DisplayNameFor(model => model.Opis)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.Opis)
+                    </dd>
+
+                    <dt class="col-sm-4 fw-bold text-secondary">
+                        @Html.DisplayNameFor(model => model.DatumTroska)
+                    </dt>
+                    <dd class="col-sm-8">
+                        @Html.DisplayFor(model => model.DatumTroska)
+                    </dd>
+                </dl>
+
+                <form asp-action="Delete" class="mt-4 text-center">
+                    <input type="hidden" asp-for="TrosakId" />
+                    <input type="submit" value="Obriši" class="btn btn-danger me-2" />
+                    <a asp-action="Index" class="btn btn-secondary">Nazad na listu</a>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <style>
+        .btn-danger {
+            background: linear-gradient(135deg, #e53935, #b71c1c);
+            border: none;
+            color: white !important;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+            .btn-danger:hover {
+                background: linear-gradient(135deg, #b71c1c, #e53935);
+                transform: scale(1.05);
+            }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #90a4ae, #607d8b);
+            border: none;
+            color: white !important;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+            .btn-secondary:hover {
+                background: linear-gradient(135deg, #607d8b, #90a4ae);
+                transform: scale(1.05);
+            }
+    </style>
+</body>
